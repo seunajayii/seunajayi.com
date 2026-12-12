@@ -24,36 +24,12 @@
   --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
   --ui:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   --r:20px; --r-sm:13px; --pill:999px;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --paper:#0E0C1A; --surface:#1A1730; --sunk:#141127;
-  --ink:#EFECFB; --muted:#A7A1C4; --faint:#7B749C; --line:#2B2748;
-  --accent:#7A8CFF; --on-accent:#0E0C1A; --accent-soft:#232048;
-  --late:#FF7A69; --late-soft:#3A1A17;
-  --loose:#FFB155; --loose-soft:#36260F;
-  --done:#4FD08A; --done-soft:#11301F;
-  --gift:#FF7FC0; --gift-soft:#361630;
-  --rest:#5FC8E0; --rest-soft:#0F2B33;
-  --on-sem:#0E0C1A;
-  --shadow:0 1px 2px rgba(0,0,0,.45), 0 10px 28px rgba(0,0,0,.35);
-  --shadow-lift:0 2px 4px rgba(0,0,0,.5), 0 18px 44px rgba(0,0,0,.45);
-  color-scheme:dark;
-}}
-:root[data-theme="dark"]{
-  --paper:#0E0C1A; --surface:#1A1730; --sunk:#141127;
-  --ink:#EFECFB; --muted:#A7A1C4; --faint:#7B749C; --line:#2B2748;
-  --accent:#7A8CFF; --on-accent:#0E0C1A; --accent-soft:#232048;
-  --late:#FF7A69; --late-soft:#3A1A17;
-  --loose:#FFB155; --loose-soft:#36260F;
-  --done:#4FD08A; --done-soft:#11301F;
-  --gift:#FF7FC0; --gift-soft:#361630;
-  --rest:#5FC8E0; --rest-soft:#0F2B33;
-  --on-sem:#0E0C1A;
-  --shadow:0 1px 2px rgba(0,0,0,.45), 0 10px 28px rgba(0,0,0,.35);
-  --shadow-lift:0 2px 4px rgba(0,0,0,.5), 0 18px 44px rgba(0,0,0,.45);
-  color-scheme:dark;
-}
-
+/* Single theme on purpose: this board lives on a kitchen wall and on phones all
+   day, and the household wanted one white ground everywhere. There is no dark
+   block at all — every colour below is set explicitly, so the page looks the
+   same whatever theme the viewer is in. */
 *{box-sizing:border-box}
 body{background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--surface)}
