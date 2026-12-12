@@ -1,37 +1,50 @@
-<title>Ajayi Family HQ</title>
+<title>Polycarp · Ajayi Family HQ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Layout: a command board — sticky spine (date + open-ball count + zones),
-   then one scrolling column of zone cards. Wall mode drops the chrome for a kitchen tablet. */
+/* Layout: a house manager's board — Polycarp speaks at the top, then the zones.
+   Every person carries a colour; that colour rails their rows everywhere.
+   Wall mode drops the chrome for a kitchen tablet. */
 :root{
-  --paper:#F1F4EF; --surface:#FFFFFF; --sunk:#E7ECE4;
-  --ink:#101F1D; --muted:#5B6B65; --faint:#83958D; --line:#DCE3D9;
+  --paper:#F3F1EA; --surface:#FFFFFF; --sunk:#EAE7DC;
+  --ink:#171A14; --muted:#5E655A; --faint:#8A9184; --line:#DFDCD0;
   --accent:#156B63; --accent-soft:#DCEBE6;
-  --clay:#B05B24; --clay-soft:#F6E5D6;
-  --alarm:#A32C19; --alarm-soft:#F8DED8;
+  --clay:#B05B24; --clay-soft:#F8E6D5;
+  --alarm:#A32C19; --alarm-soft:#F9DED8;
   --grow:#3B7A3E; --grow-soft:#DFEEDC;
-  --shadow:0 1px 2px rgba(16,31,29,.06), 0 6px 18px rgba(16,31,29,.05);
+  --mango:#D08A1E; --mango-soft:#FBEBCE;
+  --berry:#9B2C66; --berry-soft:#F8DCEA;
+  --violet:#5B4BA8; --violet-soft:#E4E0F7;
+  --sky:#1F6E9C; --sky-soft:#D9EBF6;
+  --shadow:0 1px 2px rgba(23,26,20,.06), 0 6px 18px rgba(23,26,20,.05);
   --display:"Fraunces",Georgia,"Times New Roman",serif;
   --ui:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   --r:14px;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --paper:#0A1413; --surface:#142220; --sunk:#0F1B1A;
-  --ink:#E7EFEA; --muted:#93A69F; --faint:#6E827B; --line:#223330;
+  --paper:#0C120F; --surface:#15201C; --sunk:#111A17;
+  --ink:#E9EFE9; --muted:#97A398; --faint:#71806F; --line:#23312C;
   --accent:#4FAC9E; --accent-soft:#16302D;
   --clay:#E0904F; --clay-soft:#332316;
   --alarm:#EC6A52; --alarm-soft:#3A1C16;
   --grow:#6DB36F; --grow-soft:#172C19;
+  --mango:#E8B254; --mango-soft:#33280F;
+  --berry:#DE7FAC; --berry-soft:#331826;
+  --violet:#9E90E0; --violet-soft:#211C3B;
+  --sky:#64B2DC; --sky-soft:#122834;
   --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --paper:#0A1413; --surface:#142220; --sunk:#0F1B1A;
-  --ink:#E7EFEA; --muted:#93A69F; --faint:#6E827B; --line:#223330;
+  --paper:#0C120F; --surface:#15201C; --sunk:#111A17;
+  --ink:#E9EFE9; --muted:#97A398; --faint:#71806F; --line:#23312C;
   --accent:#4FAC9E; --accent-soft:#16302D;
   --clay:#E0904F; --clay-soft:#332316;
   --alarm:#EC6A52; --alarm-soft:#3A1C16;
   --grow:#6DB36F; --grow-soft:#172C19;
+  --mango:#E8B254; --mango-soft:#33280F;
+  --berry:#DE7FAC; --berry-soft:#331826;
+  --violet:#9E90E0; --violet-soft:#211C3B;
+  --sky:#64B2DC; --sky-soft:#122834;
   --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
   color-scheme:dark;
 }
@@ -45,11 +58,13 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 10px;width:100%}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
+.lbl2{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);font-weight:700;margin-bottom:4px}
 
 /* ---- header ---- */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
 .hrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:12px}
-.brand{display:flex;flex-direction:column;min-width:0;margin-right:auto}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;margin-right:auto}
+.brand .mark{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:19px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--violet) 55%,var(--berry))}
 .brand h1{font-size:19px;line-height:1.1}
 .brand .date{font-size:12.5px;color:var(--muted);letter-spacing:.02em}
 .ballpill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 13px 6px 10px;font-size:13px;font-weight:600;background:var(--alarm-soft);color:var(--alarm);border:1px solid color-mix(in srgb,var(--alarm) 25%,transparent)}
@@ -67,6 +82,11 @@ main{padding-block:22px 72px}
 .zone{margin-bottom:26px}
 .zone-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:11px}
 .zone-head h2{font-size:17px}
+.zone-head h2::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--accent);margin-right:8px;vertical-align:1px}
+.zone.z-alarm h2::before{background:var(--alarm)} .zone.z-clay h2::before{background:var(--clay)}
+.zone.z-grow h2::before{background:var(--grow)} .zone.z-violet h2::before{background:var(--violet)}
+.zone.z-berry h2::before{background:var(--berry)} .zone.z-sky h2::before{background:var(--sky)}
+.zone.z-mango h2::before{background:var(--mango)}
 .zone-head .sub{font-size:12.5px;color:var(--muted)}
 .zone-head .spacer{margin-left:auto}
 
@@ -75,9 +95,20 @@ main{padding-block:22px 72px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 
+/* ---- Polycarp speaking ---- */
+.brief{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.brief .who{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.brief .who .mark{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--violet))}
+.brief .who span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:var(--accent)}
+.brief p{margin:0 0 7px;font-family:var(--display);font-size:16.5px;line-height:1.5;color:var(--ink)}
+.brief p:last-child{margin-bottom:0}
+.brief .acts{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+body.wall .brief p{font-size:23px}
+.digest{white-space:pre-wrap;font-family:var(--ui);font-size:13px;line-height:1.6;color:var(--muted);background:var(--sunk);border:1px dashed var(--line);border-radius:10px;padding:13px 15px;margin-top:12px;overflow-wrap:anywhere}
+
 /* ---- item rows ---- */
 .items{display:flex;flex-direction:column}
-.item{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border-bottom:1px solid var(--line);min-width:0}
+.item{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border-bottom:1px solid var(--line);min-width:0;border-left:3px solid var(--who,transparent)}
 .item:last-child{border-bottom:0}
 .item .tick{flex:none;width:21px;height:21px;border-radius:6px;border:1.5px solid var(--line);background:var(--surface);margin-top:1px;display:grid;place-items:center;color:transparent;font-size:12px;font-weight:700}
 .item .tick:hover{border-color:var(--grow)}
@@ -87,31 +118,40 @@ main{padding-block:22px 72px}
 .item .title{font-weight:600;font-size:14.5px;overflow-wrap:anywhere}
 .item .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px;font-size:12px;color:var(--muted)}
 .item .note{font-size:12.5px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
-.sev{border-left:3px solid transparent}
 .sev.overdue{border-left-color:var(--alarm);background:color-mix(in srgb,var(--alarm-soft) 55%,transparent)}
-.sev.unowned{border-left-color:var(--clay)}
-.sev.today{border-left-color:var(--accent)}
+.sev.unowned{border-left-color:var(--clay);background:color-mix(in srgb,var(--clay-soft) 35%,transparent)}
+.sev.gift{border-left-color:var(--berry);background:color-mix(in srgb,var(--berry-soft) 40%,transparent)}
 
 .chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--sunk);color:var(--muted);white-space:nowrap}
 .chip.who{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
 .chip.none{background:var(--clay-soft);color:var(--clay);border-color:color-mix(in srgb,var(--clay) 30%,transparent)}
 .chip.late{background:var(--alarm-soft);color:var(--alarm);border-color:color-mix(in srgb,var(--alarm) 25%,transparent)}
+.chip.gift{background:var(--berry-soft);color:var(--berry);border-color:color-mix(in srgb,var(--berry) 28%,transparent)}
+.chip.holiday{background:var(--sky-soft);color:var(--sky);border-color:color-mix(in srgb,var(--sky) 28%,transparent)}
+.chip.fam{background:var(--mango-soft);color:var(--mango);border-color:color-mix(in srgb,var(--mango) 32%,transparent)}
 .chip.kid{background:transparent}
 .chip.claim{background:var(--clay);color:#fff;border-color:var(--clay);cursor:pointer}
+.chip.claim.gl{background:var(--berry);border-color:var(--berry)}
 .chip.claim:hover{filter:brightness(1.08)}
-.avatar{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;flex:none;letter-spacing:.02em}
+.avatar{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;flex:none;letter-spacing:.02em;background-size:cover;background-position:center;overflow:hidden}
 
 .empty{padding:26px 18px;text-align:center;color:var(--muted);font-size:13.5px}
 .empty strong{display:block;font-family:var(--display);font-size:15px;color:var(--ink);margin-bottom:4px;font-weight:600}
 
-/* ---- crew strip ---- */
+/* ---- crew strip + profiles ---- */
 .crew{display:flex;gap:8px;flex-wrap:wrap}
-.crewcard{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 7px}
+.crewcard{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--who,var(--accent));border-radius:999px;padding:6px 13px 6px 7px}
 .crewcard .nm{font-size:13px;font-weight:600;line-height:1.15}
 .crewcard .rl{font-size:11px;color:var(--muted);line-height:1.15}
 .crewcard .cnt{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:4px}
-.crewcard input.nm{border:0;background:transparent;padding:0;width:9ch;border-radius:0;border-bottom:1px solid transparent}
-.crewcard input.nm:hover,.crewcard input.nm:focus{border-bottom-color:var(--line)}
+
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.pcard .top{padding:15px;display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--who) 13%,var(--surface));border-bottom:1px solid var(--line)}
+.pcard .top .avatar{box-shadow:0 0 0 3px color-mix(in srgb,var(--who) 35%,transparent)}
+.pcard .fields{padding:13px 15px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.pcard .fields input[type="color"]{padding:2px;height:38px;cursor:pointer}
+.pcard .load{padding:0 15px 13px;font-size:12px;color:var(--muted)}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--who);margin-right:6px;vertical-align:0}
 
 /* ---- meals ---- */
 .mealgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
@@ -149,7 +189,7 @@ main{padding-block:22px 72px}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 
 /* ---- composer ---- */
-.composer{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(16,31,29,.12);padding-bottom:env(safe-area-inset-bottom,0px)}
+.composer{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(23,26,20,.12);padding-bottom:env(safe-area-inset-bottom,0px)}
 .composer .inner{padding-block:14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end;max-height:52vh;overflow-y:auto}
 .composer label{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);font-weight:700;margin-bottom:4px}
 .fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:34;background:var(--accent);color:#fff;border-radius:999px;padding:13px 20px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
@@ -174,14 +214,20 @@ body.wall .zone-head h2{font-size:21px}
   <div class="wrap">
     <div class="hrow">
       <div class="brand">
-        <h1>Ajayi Family HQ</h1>
-        <div class="date" id="todayLabel">—</div>
+        <div class="mark" aria-hidden="true">P</div>
+        <div style="min-width:0">
+          <h1>Polycarp</h1>
+          <div class="date">House manager · Ajayi family</div>
+          <div class="date" id="todayLabel">—</div>
+        </div>
       </div>
       <div class="ballpill" id="ballPill"><span class="dot"></span><span id="ballCount">Loading</span></div>
       <button class="ghost" id="wallBtn">Wall mode</button>
     </div>
     <nav id="nav">
       <button data-view="today" aria-current="true">Today</button>
+      <button data-view="calendar">Calendar</button>
+      <button data-view="profiles">Profiles</button>
       <button data-view="school">School</button>
       <button data-view="meals">Meals</button>
       <button data-view="lists">Lists</button>
@@ -191,7 +237,7 @@ body.wall .zone-head h2{font-size:21px}
 </header>
 
 <main><div class="wrap" id="main">
-  <div class="card"><div class="empty"><strong>Opening the household board</strong>Pulling today's schedule, open items and lists.</div></div>
+  <div class="card"><div class="empty"><strong>Polycarp is opening the board</strong>Pulling today's schedule, open items and lists.</div></div>
 </div></main>
 
 <button class="fab" id="fab">+ Add</button>
@@ -219,32 +265,67 @@ body.wall .zone-head h2{font-size:21px}
 const TZ = "Africa/Lagos";
 const KINDS = {task:"Task",appointment:"Appointment",school:"School",chore:"Chore",admin:"Admin",event:"Event"};
 const LISTS = [["grocery","Grocery"],["household","Household"],["pharmacy","Pharmacy"],["schoolrun","School run"]];
+const PALETTE = ["#156B63","#B05B24","#9B2C66","#5B4BA8","#1F6E9C","#3B7A3E","#D08A1E","#A32C19"];
+const ROLES = ["Mum","Dad","Child","Nanny","Aunt","Grandparent","Family"];
 
 let db=null, userCap=null, canWrite=null;
-const S = {people:[], items:[], meals:{}, listitems:[], inbox:[], loaded:false, view:"today", list:"grocery"};
+const S = {people:[], items:[], meals:{}, listitems:[], inbox:[], milestones:[], loaded:false, view:"today", list:"grocery", showDigest:false, copied:false};
+
+/* Nigerian public holidays (Federal Government). Islamic dates follow the moon and are confirmed by the FG close to the day. */
+const HOLIDAYS = [
+  ["2026-12-25","Christmas Day",false],["2026-12-26","Boxing Day",false],
+  ["2027-01-01","New Year's Day",false],
+  ["2027-03-10","Eid el-Fitr",true],["2027-03-11","Eid el-Fitr holiday",true],
+  ["2027-03-26","Good Friday",false],["2027-03-29","Easter Monday",false],
+  ["2027-05-01","Workers' Day",false],
+  ["2027-05-17","Eid el-Kabir",true],["2027-05-18","Eid el-Kabir holiday",true],
+  ["2027-06-12","Democracy Day",false],
+  ["2027-08-15","Eid el-Maulud",true],
+  ["2027-10-01","Independence Day",false],
+  ["2027-12-25","Christmas Day",false],["2027-12-26","Boxing Day",false]
+];
+/* Family observances that aren't public holidays. Any of these that also exists
+   as a milestone is hidden here, so a seeded one can carry a gift lead. */
+const OBSERVANCES = [
+  ["2027-03-07","Mothering Sunday","Nigeria marks Mother's Day on the fourth Sunday of Lent"],
+  ["2027-05-27","Children's Day","Schools usually close"],
+  ["2027-06-20","Father's Day","Third Sunday of June"],
+  ["2027-12-25","Christmas gifts","Family and staff gifts"]
+];
+const MKINDS = {birthday:"Birthday",anniversary:"Anniversary",milestone:"Milestone"};
+/* Next date a yearly milestone falls on, from today. */
+function nextYearly(mmdd){
+  const t=today(), y=Number(t.slice(0,4));
+  let d=y+"-"+mmdd; if(d<t) d=(y+1)+"-"+mmdd; return d;
+}
 
 /* ---------- dates, all pinned to the household's own day in Lagos ---------- */
 const ymdFmt = new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"});
 const longFmt = new Intl.DateTimeFormat("en-GB",{timeZone:TZ,weekday:"long",day:"numeric",month:"long"});
+const hourFmt = new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"numeric",hour12:false});
 function today(){ return ymdFmt.format(new Date()); }
 function shiftYmd(ymd,n){ const d=new Date(ymd+"T12:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); }
 function dayName(ymd,style){ return new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",weekday:style||"short"}).format(new Date(ymd+"T12:00:00Z")); }
 function dayNum(ymd){ return String(Number(ymd.slice(8,10))); }
+function daysUntil(ymd){ return Math.round((Date.parse(ymd+"T12:00:00Z")-Date.parse(today()+"T12:00:00Z"))/864e5); }
 function relDay(ymd){
   const t=today();
   if(ymd===t) return "Today";
   if(ymd===shiftYmd(t,1)) return "Tomorrow";
   if(ymd===shiftYmd(t,-1)) return "Yesterday";
-  const diff=Math.round((Date.parse(ymd+"T12:00:00Z")-Date.parse(t+"T12:00:00Z"))/864e5);
+  const diff=daysUntil(ymd);
   if(diff<0) return Math.abs(diff)+" days late";
   if(diff<7) return dayName(ymd,"long");
   return dayName(ymd)+" "+dayNum(ymd)+" "+new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",month:"short"}).format(new Date(ymd+"T12:00:00Z"));
 }
+function inDays(n){ return n===0?"today":n===1?"tomorrow":"in "+n+" days"; }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 
 /* ---------- derived state ---------- */
 function person(id){ return S.people.find(p=>p.id===id)||null; }
+function pname(id){ const p=person(id); return p?p.name:""; }
+function pcolor(id){ const p=person(id); return p&&p.color?p.color:"transparent"; }
 function openItems(){ return S.items.filter(i=>i.status!=="done"); }
 function isOverdue(i){ return i.due && i.due<today() && i.status!=="done"; }
 function isToday(i){ return i.due===today() && i.status!=="done"; }
@@ -254,30 +335,123 @@ function openBalls(){
   return openItems().filter(i=>isOverdue(i)||needsOwner(i))
     .sort((a,b)=> (a.due||"9999").localeCompare(b.due||"9999"));
 }
+function nextDateFor(m){ return m.yearly===false ? m.date : nextYearly(m.date.slice(5)); }
+/* A gift ball: a milestone inside its heads-up window with nobody carrying the gift. */
+function giftBalls(){
+  return S.milestones.filter(m=>{
+    if(!m.date||m.lead) return false;
+    const d=daysUntil(nextDateFor(m));
+    return d>=0 && d<=(m.remind==null?7:m.remind);
+  }).sort((a,b)=>daysUntil(nextDateFor(a))-daysUntil(nextDateFor(b)));
+}
+function titlesOf(list,n){
+  const t=list.slice(0,n).map(i=>i.title);
+  const more=list.length-t.length;
+  return t.join(", ")+(more>0?" and "+more+" more":"");
+}
+
+/* ---------- Polycarp's voice ---------- */
+function greeting(){
+  const h=Number(hourFmt.format(new Date()));
+  return h<12?"Good morning":h<17?"Good afternoon":"Good evening";
+}
+function nextFamilyDay(){
+  const t=today();
+  let best=null;
+  HOLIDAYS.forEach(([d,n])=>{ if(d>=t&&(!best||d<best.d)) best={d,n}; });
+  OBSERVANCES.forEach(([d,n])=>{ if(d>=t&&(!best||d<best.d)) best={d,n}; });
+  S.milestones.forEach(m=>{ if(!m.date) return; const d=nextDateFor(m); if(d>=t&&(!best||d<best.d)) best={d,n:m.title}; });
+  return best;
+}
+function briefLines(){
+  const L=[];
+  L.push(greeting()+". It's "+longFmt.format(new Date())+" in Lagos.");
+  if(!S.people.length){
+    L.push("Nobody is on the board yet. Add the family under Profiles and I will start keeping score.");
+    return L;
+  }
+  const late=openItems().filter(isOverdue);
+  const unowned=openItems().filter(needsOwner);
+  const td=S.items.filter(i=>i.due===today()&&i.status!=="done").sort((a,b)=>(a.time||"99:99").localeCompare(b.time||"99:99"));
+  if(late.length){
+    L.push(late.length===1
+      ? "One thing is already late: "+late[0].title+"."
+      : late.length+" things are late. The oldest is "+late[0].title+".");
+  }
+  if(unowned.length){
+    L.push(unowned.length===1
+      ? "And "+unowned[0].title+" is due soon with nobody's name on it."
+      : unowned.length+" things due in the next three days still have nobody's name on them: "+titlesOf(unowned,3)+".");
+  }
+  if(!late.length&&!unowned.length&&S.items.length){
+    L.push("Nothing is dropping. Everything due in the next three days has someone attached to it.");
+  }
+  if(td.length) L.push("Today: "+titlesOf(td,4)+".");
+  else if(S.items.length) L.push("Nothing is on today's run.");
+  const gifts=giftBalls();
+  if(gifts.length){
+    const g=gifts[0], d=daysUntil(nextDateFor(g));
+    L.push("Nobody has picked up the gift for "+g.title+" yet, and that is "+inDays(d)
+      +(gifts.length>1?". "+(gifts.length-1)+" other gift day"+(gifts.length>2?"s are":" is")+" also unclaimed":"")+".");
+  }
+  const fd=nextFamilyDay();
+  const giftDay=gifts.length?nextDateFor(gifts[0]):"";
+  if(fd && fd.d!==giftDay && daysUntil(fd.d)<=21) L.push(fd.n+" is "+inDays(daysUntil(fd.d))+".");
+  const pend=S.inbox.filter(m=>m.status==="pending").length;
+  if(pend) L.push((pend===1?"One thing":pend+" things")+" out of the school mail "+(pend===1?"is":"are")+" waiting on your yes or no in the Inbox.");
+  return L;
+}
+/* The regular update Polycarp hands Mum and Dad — plain text, ready to be read or pasted. */
+function digestText(){
+  const t=today(), lines=[];
+  lines.push("POLYCARP · "+longFmt.format(new Date()).toUpperCase());
+  lines.push("");
+  briefLines().slice(1).forEach(l=>lines.push("- "+l));
+  const td=S.items.filter(i=>i.due===t&&i.status!=="done").sort((a,b)=>(a.time||"99:99").localeCompare(b.time||"99:99"));
+  if(td.length){
+    lines.push("","TODAY");
+    td.forEach(i=>lines.push("  "+(i.time?i.time+"  ":"      ")+i.title+(i.owner?"  ("+pname(i.owner)+")":"  (nobody yet)")));
+  }
+  const soon=openItems().filter(i=>i.due&&i.due>t&&i.due<shiftYmd(t,8)).sort((a,b)=>(a.due+(a.time||"")).localeCompare(b.due+(b.time||"")));
+  if(soon.length){
+    lines.push("","NEXT 7 DAYS");
+    soon.forEach(i=>lines.push("  "+dayName(i.due)+"  "+i.title+(i.owner?"  ("+pname(i.owner)+")":"  (nobody yet)")));
+  }
+  const gifts=giftBalls();
+  if(gifts.length){
+    lines.push("","GIFTS WITH NO LEAD");
+    gifts.forEach(m=>lines.push("  "+nextDateFor(m)+"  "+m.title+"  ("+inDays(daysUntil(nextDateFor(m)))+")"));
+  }
+  const load=S.people.filter(p=>p.kind!=="child").map(p=>"  "+p.name+": "+openItems().filter(i=>i.owner===p.id).length);
+  if(load.length){ lines.push("","WHO IS CARRYING WHAT"); load.forEach(l=>lines.push(l)); }
+  lines.push("","Lagos time. Everything above comes off the shared board.");
+  return lines.join("\n");
+}
 
 /* ---------- rendering pieces ---------- */
 function avatar(p,size){
   if(!p) return "";
   const s=size||20;
-  return '<span class="avatar" style="width:'+s+'px;height:'+s+'px;background:'+esc(p.color||"#156B63")+'">'+esc(p.short||p.name.slice(0,2).toUpperCase())+"</span>";
+  const bg=p.photo?"background-image:url('"+esc(p.photo)+"');":"";
+  return '<span class="avatar" style="width:'+s+'px;height:'+s+'px;background-color:'+esc(p.color||"#156B63")+';'+bg+'">'+(p.photo?"":esc(p.short||p.name.slice(0,2).toUpperCase()))+"</span>";
 }
 function ownerChip(i){
   const p=person(i.owner);
-  if(p) return '<span class="chip who">'+avatar(p,16)+esc(p.name)+"</span>";
+  if(p) return '<span class="chip who" style="background:color-mix(in srgb,'+esc(p.color||"#156B63")+' 16%,transparent);color:'+esc(p.color||"#156B63")+';border-color:color-mix(in srgb,'+esc(p.color||"#156B63")+' 35%,transparent)">'+avatar(p,16)+esc(p.name)+"</span>";
   return '<button class="chip claim" data-act="claim" data-id="'+esc(i.id)+'">Needs an owner</button>';
 }
 function itemRow(i,opts){
   const o=opts||{};
   const p=person(i.owner), kid=person(i.kid);
   let sev="";
-  if(isOverdue(i)) sev=" overdue"; else if(!i.owner && i.status!=="done") sev=" unowned"; else if(isToday(i)) sev=" today";
+  if(isOverdue(i)) sev=" sev overdue"; else if(!i.owner && i.status!=="done") sev=" sev unowned";
   let meta="";
   if(i.due) meta+='<span class="chip'+(isOverdue(i)?" late":"")+'">'+esc(relDay(i.due))+(i.time?" · "+esc(i.time):"")+"</span>";
   meta+='<span class="chip">'+esc(KINDS[i.kind]||i.kind||"Task")+"</span>";
-  if(kid) meta+='<span class="chip kid">'+avatar(kid,16)+esc(kid.name)+"</span>";
+  if(kid) meta+='<span class="chip kid" style="border-color:color-mix(in srgb,'+esc(kid.color||"#156B63")+' 40%,transparent)">'+avatar(kid,16)+esc(kid.name)+"</span>";
   meta+=ownerChip(i);
   if(i.source==="email") meta+='<span class="chip" title="Created from a school email">From email</span>';
-  return '<div class="item sev'+sev+(i.status==="done"?" done":"")+'">'
+  return '<div class="item'+sev+(i.status==="done"?" done":"")+'" style="--who:'+esc(pcolor(i.owner))+'">'
     +'<button class="tick" data-act="toggle" data-id="'+esc(i.id)+'" aria-label="Mark done">&#10003;</button>'
     +'<div class="body"><div class="title">'+esc(i.title)+"</div>"
     +'<div class="meta">'+meta+"</div>"
@@ -286,10 +460,19 @@ function itemRow(i,opts){
     +(o.removable?'<button class="ghost" data-act="del" data-id="'+esc(i.id)+'" aria-label="Remove" style="padding:3px 9px">&times;</button>':"")
     +"</div>";
 }
+function giftRow(m){
+  const d=daysUntil(nextDateFor(m));
+  return '<div class="item sev gift">'
+    +'<span class="avatar" style="background-color:var(--berry);margin-top:1px" aria-hidden="true">&#127873;</span>'
+    +'<div class="body"><div class="title">'+esc(m.title)+"</div>"
+    +'<div class="meta"><span class="chip gift">'+esc(inDays(d))+'</span><span class="chip">'+esc(relDay(nextDateFor(m)))+'</span>'
+    +'<button class="chip claim gl" data-act="claimgift" data-id="'+esc(m.id)+'">Nobody has the gift</button></div>'
+    +'<div class="note">Tap to put a name on it. Whoever carries it gets the reminder.</div></div></div>';
+}
 function card(inner){ return '<div class="card">'+inner+"</div>"; }
 function emptyState(t,s){ return '<div class="empty"><strong>'+esc(t)+"</strong>"+esc(s)+"</div>"; }
-function zone(title,sub,inner,extra){
-  return '<section class="zone"><div class="zone-head"><h2>'+esc(title)+"</h2>"
+function zone(title,sub,inner,extra,tone){
+  return '<section class="zone'+(tone?" z-"+tone:"")+'"><div class="zone-head"><h2>'+esc(title)+"</h2>"
     +(sub?'<span class="sub">'+esc(sub)+"</span>":"")
     +(extra?'<span class="spacer"></span>'+extra:"")
     +"</div>"+inner+"</section>";
@@ -298,32 +481,116 @@ function zone(title,sub,inner,extra){
 /* ---------- views ---------- */
 function viewToday(){
   let html="";
-  const balls=openBalls();
+  html+='<section class="zone"><div class="brief">'
+    +'<div class="who"><span class="mark" aria-hidden="true">P</span><span>Polycarp says</span></div>'
+    +briefLines().map(l=>"<p>"+esc(l)+"</p>").join("")
+    +'<div class="acts"><button class="btn sec" data-act="digest">'+(S.showDigest?"Hide the full update":"Read the full update")+"</button>"
+    +(S.showDigest?'<button class="btn sec" data-act="copydigest">'+(S.copied?"Copied":"Copy it to send")+"</button>":"")
+    +"</div>"
+    +(S.showDigest?'<div class="digest">'+esc(digestText())+"</div>":"")
+    +"</div></section>";
+
+  const balls=openBalls(), gifts=giftBalls();
+  const ballBody=(balls.length||gifts.length)
+    ? '<div class="items">'+gifts.map(giftRow).join("")+balls.map(i=>itemRow(i)).join("")+"</div>"
+    : emptyState("All claimed","Every item due soon has someone attached to it.");
   html+=zone(
-    balls.length?"Open balls":"Nothing is dropping",
-    balls.length?"Late, or due within 3 days with nobody's name on it":"Everything in the next 3 days has an owner",
-    card(balls.length?'<div class="items">'+balls.map(i=>itemRow(i)).join("")+"</div>"
-      :emptyState("All claimed","Every item due soon has someone attached to it."))
+    (balls.length||gifts.length)?"Open balls":"Nothing is dropping",
+    (balls.length||gifts.length)?"Late, due within 3 days with nobody's name on it, or a gift nobody is carrying":"Everything in the next 3 days has an owner",
+    card(ballBody), "", (balls.length||gifts.length)?"alarm":"grow"
   );
 
   const td=S.items.filter(i=>i.due===today()).sort((a,b)=>(a.time||"99:99").localeCompare(b.time||"99:99"));
   html+=zone("Today","Run of day in Lagos time",
     card(td.length?'<div class="items">'+td.map(i=>itemRow(i)).join("")+"</div>"
-      :emptyState("Clear day","Nothing is scheduled for today yet.")));
+      :emptyState("Clear day","Nothing is scheduled for today yet.")),"","sky");
 
   const t=today(), end=shiftYmd(t,8);
   const soon=openItems().filter(i=>i.due&&i.due>t&&i.due<end).sort((a,b)=>(a.due+(a.time||"")).localeCompare(b.due+(b.time||"")));
   html+=zone("Next 7 days","",card(soon.length?'<div class="items">'+soon.map(i=>itemRow(i)).join("")+"</div>"
-    :emptyState("Nothing booked","The week ahead is empty on the board.")));
+    :emptyState("Nothing booked","The week ahead is empty on the board.")),"","violet");
 
   if(S.people.length){
     const crew=S.people.map(p=>{
       const n=openItems().filter(i=>i.owner===p.id).length;
-      return '<div class="crewcard">'+avatar(p,26)+'<div><input class="nm" data-act="person" data-id="'+esc(p.id)+'" value="'+esc(p.name)+'" aria-label="Name"><div class="rl">'+esc(p.role||"")+'</div></div><span class="cnt">'+n+"</span></div>";
+      return '<div class="crewcard" style="--who:'+esc(p.color||"#156B63")+'">'+avatar(p,26)
+        +'<div><div class="nm">'+esc(p.name)+'</div><div class="rl">'+esc(p.role||"")+'</div></div><span class="cnt">'+n+"</span></div>";
     }).join("");
-    html+=zone("Crew","Tap a name to change it · the number is what they are carrying",'<div class="crew">'+crew+"</div>",'<button class="ghost" data-act="addperson">+ Person</button>');
+    html+=zone("Crew","The number is what each person is carrying",'<div class="crew">'+crew+"</div>",
+      '<button class="ghost" data-act="go" data-view="profiles">Edit profiles</button>',"mango");
   }
   return html;
+}
+
+function viewProfiles(){
+  const cards=S.people.map(p=>{
+    const mine=openItems().filter(i=>i.owner===p.id||i.kid===p.id).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));
+    const leads=S.milestones.filter(m=>m.lead===p.id);
+    return '<div class="pcard" style="--who:'+esc(p.color||"#156B63")+'">'
+      +'<div class="top">'+avatar(p,46)
+        +'<div style="min-width:0"><div style="font-family:var(--display);font-weight:600;font-size:17px;overflow-wrap:anywhere">'+esc(p.name)+"</div>"
+        +'<div style="font-size:12.5px;color:var(--muted)">'+esc(p.role||"No role set")+" · "+(p.kind==="child"?"Child":"Adult")+"</div></div>"
+        +'<button class="ghost" data-act="delperson" data-id="'+esc(p.id)+'" aria-label="Remove" style="margin-left:auto;padding:3px 9px">&times;</button></div>'
+      +'<div class="fields">'
+        +'<div><label class="lbl2" for="n_'+esc(p.id)+'">Name</label><input id="n_'+esc(p.id)+'" data-act="pfield" data-field="name" data-id="'+esc(p.id)+'" value="'+esc(p.name)+'"></div>'
+        +'<div><label class="lbl2" for="r_'+esc(p.id)+'">Role</label><input id="r_'+esc(p.id)+'" data-act="pfield" data-field="role" data-id="'+esc(p.id)+'" list="rolelist" value="'+esc(p.role||"")+'"></div>'
+        +'<div><label class="lbl2" for="k_'+esc(p.id)+'">Adult or child</label><select id="k_'+esc(p.id)+'" data-act="pfield" data-field="kind" data-id="'+esc(p.id)+'">'
+          +'<option value="adult"'+(p.kind!=="child"?" selected":"")+'>Adult</option><option value="child"'+(p.kind==="child"?" selected":"")+'>Child</option></select></div>'
+        +'<div><label class="lbl2" for="c_'+esc(p.id)+'">Colour</label><input type="color" id="c_'+esc(p.id)+'" data-act="pfield" data-field="color" data-id="'+esc(p.id)+'" value="'+esc(p.color||"#156B63")+'"></div>'
+        +'<div style="grid-column:1/-1"><label class="lbl2" for="ph_'+esc(p.id)+'">Photo link (optional)</label><input id="ph_'+esc(p.id)+'" data-act="pfield" data-field="photo" data-id="'+esc(p.id)+'" placeholder="https://…" value="'+esc(p.photo||"")+'"></div>'
+      +"</div>"
+      +'<div class="load"><span class="swatch"></span>'+mine.length+" open "+(mine.length===1?"item":"items")
+        +(leads.length?" · gift lead on "+leads.length:"")+"</div>"
+      +(mine.length?'<div class="items">'+mine.slice(0,6).map(i=>itemRow(i)).join("")+"</div>":"")
+      +"</div>";
+  }).join("");
+  return zone("Profiles","Everyone in the house. The colour follows them across every screen",
+    (S.people.length?'<div class="grid g2">'+cards+"</div>":card(emptyState("Nobody here yet","Add the parents, the children, the nanny and the aunts.")))
+    +'<datalist id="rolelist">'+ROLES.map(r=>'<option value="'+r+'">').join("")+"</datalist>",
+    '<button class="btn" data-act="addperson">+ Add person</button>',"violet");
+}
+
+function viewCalendar(){
+  const t=today(), end=shiftYmd(t,400);
+  const ev=[];
+  HOLIDAYS.forEach(([d,n,est])=>{ if(d>=t&&d<end) ev.push({d,title:n,tag:"Public holiday",cls:"holiday",note:est?"Date depends on the moon; the FG confirms it nearer the time":""}); });
+  OBSERVANCES.forEach(([d,n,note])=>{
+    if(d<t||d>=end) return;
+    if(S.milestones.some(m=>m.date&&nextDateFor(m)===d)) return; /* a real milestone covers this day */
+    ev.push({d,title:n,tag:"Family day",cls:"fam",note});
+  });
+  S.milestones.forEach(m=>{
+    if(!m.date) return;
+    const d=nextDateFor(m);
+    if(d<t||d>=end) return;
+    const lead=person(m.lead);
+    let note=m.note||"";
+    note=(note?note+" · ":"")+(m.lead?"Gift lead: "+(lead?lead.name:m.lead)+(m.remind?", heads-up "+m.remind+" days before":""):"No gift lead yet");
+    ev.push({d,title:m.title,tag:MKINDS[m.kind]||"Milestone",cls:m.lead?"gift":"none",note,id:m.id});
+  });
+  S.items.forEach(i=>{ if(i.due&&i.due>=t&&i.due<end&&i.status!=="done") ev.push({d:i.due,title:i.title,tag:KINDS[i.kind]||"Task",cls:"",note:i.time?"At "+i.time:"",who:pcolor(i.owner)}); });
+  ev.sort((a,b)=>a.d.localeCompare(b.d));
+  const mfmt=new Intl.DateTimeFormat("en-GB",{timeZone:"UTC",month:"long",year:"numeric"});
+  let cur="", rows="";
+  ev.forEach(e=>{
+    const m=mfmt.format(new Date(e.d+"T12:00:00Z"));
+    if(m!==cur){ cur=m; rows+='<div style="padding:9px 15px;background:var(--sunk);border-bottom:1px solid var(--line);font-family:var(--display);font-weight:600;font-size:14px">'+esc(m)+"</div>"; }
+    rows+='<div class="item" style="--who:'+esc(e.who||"transparent")+'"><div class="num" style="flex:none;width:44px;text-align:center"><div style="font-size:18px;font-weight:700;line-height:1">'+esc(dayNum(e.d))+'</div><div style="font-size:11px;color:var(--muted)">'+esc(dayName(e.d))+"</div></div>"
+      +'<div class="body"><div class="title">'+esc(e.title)+'</div><div class="meta"><span class="chip '+e.cls+'">'+esc(e.tag)+'</span><span class="chip">'+esc(relDay(e.d))+"</span></div>"
+      +(e.note?'<div class="note">'+esc(e.note)+"</div>":"")+"</div>"
+      +(e.id?'<button class="ghost" data-act="delmilestone" data-id="'+esc(e.id)+'" aria-label="Remove" style="padding:3px 9px">&times;</button>':"")+"</div>";
+  });
+  const adults=S.people.filter(p=>p.kind!=="child");
+  const form='<div class="card" style="margin-bottom:12px"><div class="inner" style="padding:14px 15px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end">'
+    +'<div style="grid-column:1/-1"><label class="lbl2" for="m_title">Whose day</label><input id="m_title" placeholder="Grandma&#39;s birthday, wedding anniversary…"></div>'
+    +'<div><label class="lbl2" for="m_date">Date</label><input id="m_date" type="date"></div>'
+    +'<div><label class="lbl2" for="m_kind">Type</label><select id="m_kind"><option value="birthday">Birthday</option><option value="anniversary">Anniversary</option><option value="milestone">Other milestone</option></select></div>'
+    +'<div><label class="lbl2" for="m_lead">Gift lead</label><select id="m_lead"><option value="">Nobody yet</option>'+adults.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+"</option>").join("")+"</select></div>"
+    +'<div><label class="lbl2" for="m_remind">Heads-up (days before)</label><input id="m_remind" type="number" min="0" value="14"></div>'
+    +'<div><button class="btn" data-act="addmilestone" style="width:100%">Add milestone</button></div>'
+    +"</div></div>";
+  return zone("Family calendar","Holidays, family days, milestones and everything on the board, in Lagos time",
+    form+card(ev.length?'<div class="items">'+rows+"</div>":emptyState("Nothing ahead","Add a birthday or milestone above.")),"","berry");
 }
 
 function viewSchool(){
@@ -332,23 +599,23 @@ function viewSchool(){
   const admin=openItems().filter(i=>i.kind==="admin").sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));
   html+=zone("School admin","Fees, forms, anything with a deadline attached to money",
     card(admin.length?'<div class="items">'+admin.map(i=>itemRow(i)).join("")+"</div>"
-      :emptyState("Nothing outstanding","No fees or paperwork on the board.")));
+      :emptyState("Nothing outstanding","No fees or paperwork on the board.")),"","clay");
 
   if(!kids.length){
-    html+=zone("Per child","",card(emptyState("No children added yet","Add them from the + button so school items can be filed per child.")));
+    html+=zone("Per child","",card(emptyState("No children added yet","Add them under Profiles so school items can be filed per child.")));
     return html;
   }
   const cols=kids.map(k=>{
     const mine=openItems().filter(i=>i.kid===k.id).sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));
-    return '<div class="card"><div style="padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px">'
-      +avatar(k,30)+'<div><div style="font-weight:700;font-size:15px">'+esc(k.name)+'</div><div style="font-size:12px;color:var(--muted)">'+esc(k.role||"")+"</div></div></div>"
+    return '<div class="pcard" style="--who:'+esc(k.color||"#156B63")+'"><div class="top">'
+      +avatar(k,36)+'<div><div style="font-weight:700;font-size:15px">'+esc(k.name)+'</div><div style="font-size:12px;color:var(--muted)">'+esc(k.role||"")+"</div></div></div>"
       +(mine.length?'<div class="items">'+mine.map(i=>itemRow(i)).join("")+"</div>":emptyState("Clear","Nothing open for "+k.name+" right now."))
       +"</div>";
   }).join("");
-  html+=zone("Per child","Homework, clubs, tests and anything a teacher asked for",'<div class="grid g2">'+cols+"</div>");
+  html+=zone("Per child","Homework, clubs, tests and anything a teacher asked for",'<div class="grid g2">'+cols+"</div>","","sky");
   const unfiled=openItems().filter(i=>!i.kid&&i.kind!=="admin").sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));
   if(unfiled.length) html+=zone("Not filed to a child","Assign these so they appear on the right child's list",
-    card('<div class="items">'+unfiled.map(i=>itemRow(i)).join("")+"</div>"));
+    card('<div class="items">'+unfiled.map(i=>itemRow(i)).join("")+"</div>"),"","mango");
   return html;
 }
 
@@ -365,7 +632,7 @@ function viewMeals(){
       +'<div class="slot"><div class="lbl">Cooking</div><div class="val">'+(cook?avatar(cook,16)+" "+esc(cook.name):"")+"</div></div>"
       +"</div>";
   }).join("");
-  return zone("This week's meals","Type straight into a slot — it saves for everyone",'<div class="mealgrid">'+grid+"</div>");
+  return zone("This week's meals","Type straight into a slot — it saves for everyone",'<div class="mealgrid">'+grid+"</div>","","grow");
 }
 
 function viewLists(){
@@ -380,7 +647,7 @@ function viewLists(){
       +'<div class="body"><div class="title">'+esc(x.text)+"</div></div>"
       +'<button class="ghost" data-act="listdel" data-id="'+esc(x.id)+'" aria-label="Remove" style="padding:3px 9px">&times;</button></div>').join("")+"</div>"
       :emptyState("Empty list","Add the first thing and everyone sees it straight away."));
-  return zone("Lists","Shared across every phone and the wall screen",'<div class="listtabs">'+tabs+"</div>"+card(body));
+  return zone("Lists","Shared across every phone and the wall screen",'<div class="listtabs">'+tabs+"</div>"+card(body),"","mango");
 }
 
 function viewInbox(){
@@ -390,7 +657,7 @@ function viewInbox(){
     const kid=person(p.kid);
     return '<div class="mail"><div class="from"><span>'+esc(m.from||"")+"</span>"+(m.received?'<span class="chip">'+esc(relDay(m.received))+"</span>":"")+"</div>"
       +'<div class="subj">'+esc(m.subject||"")+"</div>"
-      +'<div class="prop"><div class="plabel">Proposed for the board</div>'
+      +'<div class="prop"><div class="plabel">Polycarp proposes</div>'
         +'<div class="ptitle">'+esc(p.title||"")+"</div>"
         +'<div class="meta" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">'
           +(p.due?'<span class="chip">'+esc(relDay(p.due))+"</span>":'<span class="chip none">No date found</span>')
@@ -402,7 +669,7 @@ function viewInbox(){
       +(m.link?'<a class="btn sec" href="'+esc(m.link)+'" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Open email</a>':"")
       +"</div></div>";
   }).join(""):emptyState("Inbox clear","Nothing from school is waiting on a decision. New teacher emails land here before they ever touch the calendar.");
-  return zone("From your email","Pulled out of school mail — nothing reaches the calendar until you approve it",card(body));
+  return zone("From your email","Pulled out of school mail — nothing reaches the calendar until you approve it",card(body),"","clay");
 }
 
 /* ---------- shell ---------- */
@@ -411,7 +678,7 @@ function render(){
   const pill=document.getElementById("ballPill"), cnt=document.getElementById("ballCount");
   if(!S.loaded){ cnt.textContent="Loading"; }
   else{
-    const n=openBalls().length;
+    const n=openBalls().length+giftBalls().length;
     cnt.textContent = n ? n+" open ball"+(n===1?"":"s") : "Nothing dropping";
     pill.classList.toggle("clear",n===0);
   }
@@ -422,10 +689,10 @@ function render(){
 
   const main=document.getElementById("main");
   if(!S.loaded && !S.items.length && !S.people.length){
-    main.innerHTML=card(emptyState("Opening the household board","Pulling today's schedule, open items and lists."));
+    main.innerHTML=card(emptyState("Polycarp is opening the board","Pulling today's schedule, open items and lists."));
     return;
   }
-  const views={today:viewToday,school:viewSchool,meals:viewMeals,lists:viewLists,inbox:viewInbox};
+  const views={today:viewToday,calendar:viewCalendar,profiles:viewProfiles,school:viewSchool,meals:viewMeals,lists:viewLists,inbox:viewInbox};
   main.innerHTML=(views[S.view]||viewToday)();
   fillSelects();
 }
@@ -463,7 +730,12 @@ document.addEventListener("click",async ev=>{
   if(!el) return;
   const act=el.dataset.act, id=el.dataset.id;
 
-  if(act==="toggle"){
+  if(act==="go"){ S.view=el.dataset.view; render(); }
+  else if(act==="digest"){ S.showDigest=!S.showDigest; S.copied=false; render(); }
+  else if(act==="copydigest"){
+    try{ await navigator.clipboard.writeText(digestText()); S.copied=true; render(); }catch(e){}
+  }
+  else if(act==="toggle"){
     const i=S.items.find(x=>x.id===id); if(!i) return;
     await patch("items/"+id,{status:i.status==="done"?"open":"done"});
   }
@@ -476,10 +748,20 @@ document.addEventListener("click",async ev=>{
     const next=adults[(cur+1)%adults.length];
     await patch("items/"+id,{owner:next.id});
   }
-  else if(act==="addperson"){
-    const nid="p_"+uid(), pal=["#156B63","#B05B24","#3B7A3E","#6B4FA8","#A8336B","#2F6FA8"];
-    await save("people/"+nid,{name:"New person",role:"",kind:"adult",color:pal[S.people.length%pal.length],short:"NP"});
+  else if(act==="claimgift"){
+    const adults=S.people.filter(p=>p.kind!=="child");
+    if(!adults.length) return;
+    const m=S.milestones.find(x=>x.id===id); if(!m) return;
+    const cur=adults.findIndex(p=>p.id===m.lead);
+    const next=adults[(cur+1)%adults.length];
+    await patch("milestones/"+id,{lead:next.id});
   }
+  else if(act==="addperson"){
+    const nid="p_"+uid();
+    await save("people/"+nid,{name:"New person",role:"",kind:"adult",color:PALETTE[S.people.length%PALETTE.length],short:"NP",photo:""});
+    S.view="profiles"; render();
+  }
+  else if(act==="delperson"){ await remove("people/"+id); }
   else if(act==="list"){ S.list=el.dataset.list; render(); }
   else if(act==="addlist"){
     const inp=document.getElementById("listInput");
@@ -501,13 +783,29 @@ document.addEventListener("click",async ev=>{
     await patch("inbox/"+id,{status:"approved"});
   }
   else if(act==="reject"){ await patch("inbox/"+id,{status:"rejected"}); }
+  else if(act==="addmilestone"){
+    const title=(document.getElementById("m_title").value||"").trim();
+    const date=document.getElementById("m_date").value;
+    if(!title){ document.getElementById("m_title").focus(); return; }
+    if(!date){ document.getElementById("m_date").focus(); return; }
+    const kind=document.getElementById("m_kind").value;
+    const nid=uid();
+    await save("milestones/"+nid,{id:nid,title,date,kind,yearly:kind!=="milestone",
+      lead:document.getElementById("m_lead").value,
+      remind:Number(document.getElementById("m_remind").value)||0,
+      createdAt:new Date().toISOString()});
+  }
+  else if(act==="delmilestone"){ await remove("milestones/"+id); }
 });
 
 document.addEventListener("change",async ev=>{
-  const pe=ev.target.closest('[data-act="person"]');
+  const pe=ev.target.closest('[data-act="pfield"]');
   if(pe){
-    const nm=pe.value.trim(); if(!nm) return;
-    await patch("people/"+pe.dataset.id,{name:nm,short:nm.slice(0,2).toUpperCase()});
+    const f=pe.dataset.field, v=pe.value.trim();
+    if(f==="name"&&!v) return;
+    const d={}; d[f]=v;
+    if(f==="name") d.short=v.slice(0,2).toUpperCase();
+    await patch("people/"+pe.dataset.id,d);
     return;
   }
   const el=ev.target.closest('[data-act="meal"]');
@@ -568,6 +866,7 @@ async function init(){
   db.collection("items").onSnapshot(s=>{S.items=rows(s);S.loaded=true;render();},onErr);
   db.collection("listitems").onSnapshot(s=>{S.listitems=rows(s);S.loaded=true;render();},onErr);
   db.collection("inbox").onSnapshot(s=>{S.inbox=rows(s);S.loaded=true;render();},onErr);
+  db.collection("milestones").onSnapshot(s=>{S.milestones=rows(s);S.loaded=true;render();},onErr);
   db.collection("meals").onSnapshot(s=>{
     const m={}; s.docs.forEach(d=>{m[d.id]=d.data();}); S.meals=m; S.loaded=true; render();
   },onErr);
